@@ -134,10 +134,15 @@ export async function getProject(slug: string): Promise<Project | undefined> {
   return projects.find((p) => p.slug === slug);
 }
 
-export function formatDate(date: string, lang: Locale): string {
+export function dateParts(date: string, lang: Locale): { month: string; year: string } {
   const [year, month] = date.split("-").map(Number);
   const name = new Intl.DateTimeFormat(lang, { month: "long", timeZone: "UTC" }).format(
     new Date(Date.UTC(year, month - 1)),
   );
-  return `${name} ${year}`;
+  return { month: name, year: String(year) };
+}
+
+export function formatDate(date: string, lang: Locale): string {
+  const { month, year } = dateParts(date, lang);
+  return `${month} ${year}`;
 }
