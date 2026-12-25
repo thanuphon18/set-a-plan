@@ -1,35 +1,40 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PlanScene } from "@/components/plan-scene/PlanScene";
-import { getDictionary, hasLocale } from "@/dictionaries";
+import { ProjectCard } from "@/components/ProjectCard";
+import { SiteFooter } from "@/components/SiteFooter";
+import { alternates, getDictionary, hasLocale } from "@/dictionaries";
+import { getProjects } from "@/projects";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
-  return { alternates: { canonical: `/${lang}`, languages: { th: "/th", en: "/en" } } };
+  if (!hasLocale(lang)) notFound();
+  return { alternates: alternates(lang) };
 }
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   const t = getDictionary(lang);
+  const latest = (await getProjects()).slice(0, 4);
 
   return (
     <>
       <main>
         <PlanScene t={t} lang={lang} />
+        <section id="after" className="px-5 pt-20 lg:px-10 lg:pt-28">
+          <div className="grid gap-20 lg:gap-32">
+            {latest.map((project) => (
+              <ProjectCard key={project.slug} project={project} lang={lang} />
+            ))}
+          </div>
+          <Link href={`/${lang}/projects`} className="link mt-10 inline-block text-lg">
+            {t.allProjects}
+          </Link>
+        </section>
       </main>
-      <footer
-        id="after"
-        className="flex flex-col gap-6 px-5 py-20 lg:flex-row lg:items-end lg:justify-between lg:px-10 lg:py-28"
-      >
-        <p className="text-3xl leading-snug font-semibold lg:text-5xl">{t.latest}</p>
-        <a
-          href="https://www.facebook.com/SETAPLAN.22/"
-          className="w-fit border border-ink bg-ink px-6 py-3 text-lg font-medium text-paper hover:bg-paper hover:text-ink"
-        >
-          {t.follow}
-        </a>
-      </footer>
+      <SiteFooter t={t} />
     </>
   );
 }

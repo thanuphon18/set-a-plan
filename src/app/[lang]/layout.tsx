@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return {
-    title: "Set.A.Plan Design Studio",
+    title: { default: "Set.A.Plan Design Studio", template: "%s | Set.A.Plan Design Studio" },
     description: getDictionary(lang).description,
   };
 }

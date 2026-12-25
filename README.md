@@ -17,3 +17,7 @@ npm run dev
 ## ภาษา
 
 หน้าเว็บอยู่ใต้ `/th` และ `/en` ส่วน `/` พาไป `/th` ข้อความทั้งหมดอยู่ใน `src/dictionaries.ts`
+
+## ผลงาน
+
+ข้อมูลอยู่ใน `src/projects.ts` ภาพอยู่ใน `src/assets/projects/<slug>` ตอนต่อระบบหลังบ้านให้แก้แค่ `getProjects` และ `getProject`

@@ -56,6 +56,15 @@
   .site-header {
     @apply absolute inset-x-0 top-0 flex items-center justify-between px-5 py-5 lg:px-10;
   }
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .fade-in {
+      opacity: 0;
+      transition: opacity 0.9s ease-out;
+    }
+    .fade-in[data-shown="true"] {
+      opacity: 1;
+    }
+  }
   .link {
     @apply underline decoration-1 underline-offset-4 hover:decoration-2;
   }
@@ -93,5 +102,17 @@
     .motion-only {
       display: none;
     }
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
   }
 }

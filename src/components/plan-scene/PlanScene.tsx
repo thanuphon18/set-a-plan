@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import Link from "next/link";
 import { useRef } from "react";
 import type { Dictionary, Locale } from "@/dictionaries";
 import { draw, type Pointer, type SceneState } from "./draw";
@@ -12,6 +13,7 @@ import { FinalImage } from "./FinalImage";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 export function PlanScene({ t, lang }: { t: Dictionary; lang: Locale }) {
+  const other = lang === "th" ? "en" : "th";
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -173,12 +175,16 @@ export function PlanScene({ t, lang }: { t: Dictionary; lang: Locale }) {
             {/* Takes over from the name once the large logo has scrolled away */}
             <span aria-hidden className="header-mark logo logo-mark" />
           </div>
-          <nav className="flex gap-6">
+          <nav className="flex gap-4 sm:gap-6">
             <a href="#after" className="motion-only link">
-              {t.skip}
+              <span className="max-sm:hidden">{t.skip}</span>
+              <span className="sm:hidden">{t.skipShort}</span>
             </a>
-            <a href={lang === "th" ? "/en" : "/th"} hrefLang={lang === "th" ? "en" : "th"} lang={lang === "th" ? "en" : "th"} className="link">
-              {lang === "th" ? "English" : "ไทย"}
+            <Link href={`/${lang}/projects`} className="link">
+              {t.projects}
+            </Link>
+            <a href={`/${other}`} hrefLang={other} lang={other} className="link">
+              {t.otherLanguage}
             </a>
           </nav>
         </header>
